@@ -1,0 +1,189 @@
+{
+  "dyslexia_classifier": {
+    "model_path": "models\\handwriting_dyslexia_model.keras",
+    "selected_architecture": "MobileNetV2 Transfer Learning",
+    "input_shape": [
+      128,
+      128,
+      3
+    ],
+    "dataset": "Multilingual AI-Based Dyslexia Detection (Mendeley b37s8b94nv v1)",
+    "split_sizes": {
+      "train": 441,
+      "val": 88,
+      "test": 89
+    },
+    "class_weights": {
+      "0": 1.4602649006622517,
+      "1": 0.7603448275862069
+    },
+    "validation_comparison": {
+      "CustomCNN": {
+        "val_loss": 0.7054,
+        "val_accuracy": 0.3409,
+        "val_auc": 0.3517
+      },
+      "MobileNetV2": {
+        "val_loss": 0.4922,
+        "val_accuracy": 0.7273,
+        "val_auc": 0.8167
+      }
+    },
+    "test_metrics": {
+      "accuracy": 0.7191,
+      "precision": 0.7391,
+      "recall": 0.8793,
+      "f1_score": 0.8031,
+      "roc_auc": 0.7803,
+      "confusion_matrix": [
+        [
+          13,
+          18
+        ],
+        [
+          7,
+          51
+        ]
+      ],
+      "class_names": [
+        "Non-Dyslexia",
+        "Dyslexia"
+      ],
+      "class_report": {
+        "Non-Dyslexia": {
+          "precision": 0.65,
+          "recall": 0.41935483870967744,
+          "f1-score": 0.5098039215686274,
+          "support": 31.0
+        },
+        "Dyslexia": {
+          "precision": 0.7391304347826086,
+          "recall": 0.8793103448275862,
+          "f1-score": 0.8031496062992126,
+          "support": 58.0
+        },
+        "accuracy": 0.7191011235955056,
+        "macro avg": {
+          "precision": 0.6945652173913044,
+          "recall": 0.6493325917686318,
+          "f1-score": 0.65647676393392,
+          "support": 89.0
+        },
+        "weighted avg": {
+          "precision": 0.7080850024425989,
+          "recall": 0.7191011235955056,
+          "f1-score": 0.7009730194829414,
+          "support": 89.0
+        }
+      }
+    },
+    "plots": {
+      "training_curves": "models/plots/dyslexia_training_curves.png",
+      "confusion_matrix": "models/plots/dyslexia_confusion_matrix.png"
+    },
+    "limitation_note": "Public repository metadata does not provide child-level participant IDs (marked TO_BE_COMPLETED_FROM_SOURCE_MAPPING). Exact SHA256 duplicates, cross-class duplicates, and perceptual near-duplicates were separated before splitting, but unseen-child generalization cannot be guaranteed without original participant identifiers."
+  },
+  "letter_pattern_classifier": {
+    "model_path": "models\\letter_pattern_model.keras",
+    "selected_architecture": "MobileNetV2 Transfer Learning",
+    "input_shape": [
+      64,
+      64,
+      3
+    ],
+    "classes": [
+      "Normal",
+      "Reversal",
+      "Corrected"
+    ],
+    "dataset": "Gambo Dyslexia Handwriting Dataset (Kaggle drizasazanitaisa/dyslexia-handwriting-dataset)",
+    "split_sizes": {
+      "train": 8925,
+      "val": 1575,
+      "test": 3600
+    },
+    "class_weights": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+    },
+    "validation_comparison": {
+      "CustomCNN": {
+        "val_loss": 0.6855,
+        "val_accuracy": 0.6971
+      },
+      "MobileNetV2": {
+        "val_loss": 0.427,
+        "val_accuracy": 0.8298
+      }
+    },
+    "test_metrics": {
+      "accuracy": 0.7733,
+      "macro_precision": 0.7802,
+      "macro_recall": 0.7733,
+      "macro_f1_score": 0.7717,
+      "macro_roc_auc_ovr": 0.9186,
+      "confusion_matrix": [
+        [
+          760,
+          322,
+          118
+        ],
+        [
+          144,
+          1022,
+          34
+        ],
+        [
+          77,
+          121,
+          1002
+        ]
+      ],
+      "class_names": [
+        "Normal",
+        "Reversal",
+        "Corrected"
+      ],
+      "class_report": {
+        "Normal": {
+          "precision": 0.7747196738022426,
+          "recall": 0.6333333333333333,
+          "f1-score": 0.6969280146721687,
+          "support": 1200.0
+        },
+        "Reversal": {
+          "precision": 0.6976109215017064,
+          "recall": 0.8516666666666667,
+          "f1-score": 0.7669793621013133,
+          "support": 1200.0
+        },
+        "Corrected": {
+          "precision": 0.8682842287694974,
+          "recall": 0.835,
+          "f1-score": 0.8513169073916738,
+          "support": 1200.0
+        },
+        "accuracy": 0.7733333333333333,
+        "macro avg": {
+          "precision": 0.7802049413578155,
+          "recall": 0.7733333333333333,
+          "f1-score": 0.771741428055052,
+          "support": 3600.0
+        },
+        "weighted avg": {
+          "precision": 0.7802049413578155,
+          "recall": 0.7733333333333333,
+          "f1-score": 0.771741428055052,
+          "support": 3600.0
+        }
+      }
+    },
+    "plots": {
+      "training_curves": "models/plots/letter_pattern_training_curves.png",
+      "confusion_matrix": "models/plots/letter_pattern_confusion_matrix.png"
+    },
+    "limitation_note": "Evaluated on a deduplicated, Train-disjoint subset of the Gambo Test folder. Gambo classifies character stroke patterns (Normal, Reversal, Corrected) and does NOT diagnose dyslexia."
+  },
+  "educational_notice": "Both models are trained for educational handwriting pattern screening only. Dataset domain biases (camera lighting, bilingual scripts, isolated character crops) and lack of participant-level IDs in public archives mean model outputs cannot diagnose dyslexia."
+}

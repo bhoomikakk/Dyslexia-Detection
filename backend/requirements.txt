@@ -4,3 +4,9 @@ scikit-learn>=1.5.2
 numpy
 joblib
 xgboost
+opencv-python-headless
+pillow
+rapidocr-onnxruntime
+tensorflow>=2.18,<2.23
+matplotlib
+requests
